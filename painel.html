@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aluno - Web Catraca</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, #0f172a, #2563eb);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        header h1 {
+            font-size: 2rem;
+        }
+
+        header p {
+            margin-top: 5px;
+            opacity: .9;
+        }
+
+        #logout {
+            background: #dc2626;
+            border: none;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        #logout:hover {
+            transform: scale(1.03);
+        }
+
+        /* CONTAINER */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        /* CARTEIRINHA */
+        .carteirinha {
+            margin-top: 20px;
+            background: linear-gradient(135deg, #2563eb, #0f172a);
+            color: white;
+            border-radius: 24px;
+            padding: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0,0,0,.15);
+            transition: .3s;
+        }
+
+        .carteirinha:hover {
+            transform: translateY(-3px);
+        }
+
+        .carteirinha h2 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .carteirinha p {
+            opacity: .9;
+        }
+
+        .emoji {
+            font-size: 80px;
+        }
+
+        /* CARDS */
+        .cards {
+            margin-top: 25px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 5px 15px rgba(0,0,0,.08);
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            color: #111827;
+        }
+
+        .card p {
+            color: #374151;
+            font-size: 1rem;
+        }
+
+        /* TABLETS */
+        @media (max-width: 768px) {
+
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            #logout {
+                width: 100%;
+            }
+
+            .carteirinha {
+                flex-direction: column;
+                text-align: center;
+                padding: 22px;
+            }
+
+            .carteirinha h2 {
+                font-size: 1.5rem;
+            }
+
+            .emoji {
+                font-size: 65px;
+            }
+        }
+
+        /* CELULARES */
+        @media (max-width: 480px) {
+
+            .container {
+                padding: 15px;
+            }
+
+            header {
+                padding: 18px;
+            }
+
+            header h1 {
+                font-size: 1.6rem;
+            }
+
+            .carteirinha {
+                padding: 20px;
+                border-radius: 20px;
+            }
+
+            .carteirinha h2 {
+                font-size: 1.3rem;
+            }
+
+            .carteirinha p {
+                font-size: .95rem;
+            }
+
+            .emoji {
+                font-size: 55px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .card h3 {
+                font-size: 1.1rem;
+            }
+
+            .card p {
+                font-size: .95rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <div>
+            <h1>Web Catraca</h1>
+            <p id="nomeAluno">Olá, Aluno 👋</p>
+        </div>
+
+        <button id="logout">
+            Sair
+        </button>
+
+    </header>
+
+    <div class="container">
+
+        <div class="carteirinha"
+            onclick="window.location.href='carteirinha.html'">
+
+            <div>
+
+                <h2>Minha Carteirinha Digital</h2>
+
+                <p>
+                    Clique para visualizar seu QR Code de acesso.
+                </p>
+
+            </div>
+
+            <div class="emoji">
+                🎓
+            </div>
+
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Curso</h3>
+                <p id="curso">ADS</p>
+            </div>
+
+            <div class="card">
+                <h3>Matrícula</h3>
+                <p id="matricula">000000</p>
+            </div>
+
+            <div class="card">
+                <h3>Status</h3>
+                <p>Ativo ✅</p>
+            </div>
+
+            <div class="card">
+                <h3>Acesso</h3>
+                <p>Liberado</p>
+            </div>
+
+            <div class="card">
+                <h3>Entradas Hoje</h3>
+                <p>1 Registro</p>
+            </div>
+
+            <div class="card">
+                <h3>Saídas Hoje</h3>
+                <p>0 Registros</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

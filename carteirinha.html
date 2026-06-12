@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Minha Carteirinha - Web Catraca</title>
+
+    <style>
+
+        *{
+
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:"Poppins",sans-serif;
+
+        }
+
+        body{
+
+            background:linear-gradient(135deg,#0f172a,#1e3a8a);
+
+            min-height:100vh;
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+            padding:20px;
+
+        }
+
+        .container{
+
+            width:100%;
+
+            max-width:430px;
+
+            background:white;
+
+            border-radius:25px;
+
+            overflow:hidden;
+
+            box-shadow:0 15px 35px rgba(0,0,0,.25);
+
+            animation:aparecer .4s ease;
+
+        }
+
+        @keyframes aparecer{
+
+            from{
+
+                opacity:0;
+                transform:translateY(20px);
+
+            }
+
+            to{
+
+                opacity:1;
+                transform:translateY(0);
+
+            }
+
+        }
+
+        /* TOPO */
+
+        .topo{
+
+            background:linear-gradient(135deg,#2563eb,#0f172a);
+
+            color:white;
+
+            padding:30px;
+
+            text-align:center;
+
+        }
+
+        .topo h1{
+
+            font-size:32px;
+
+            margin-bottom:8px;
+
+        }
+
+        .topo p{
+
+            opacity:.9;
+
+            font-size:15px;
+
+        }
+
+        /* CONTEUDO */
+
+        .conteudo{
+
+            padding:30px;
+
+        }
+
+        /* QR CODE */
+
+        .qr{
+
+            display:flex;
+
+            justify-content:center;
+
+            margin-bottom:25px;
+
+        }
+
+        #qrCode{
+
+            width:440px;
+
+            max-width:100%;
+
+            height:auto;
+
+            border-radius:14px;
+
+            border:8px solid #f1f5f9;
+
+            background:white;
+
+            box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+        }
+
+        /* INFO */
+
+        .info{
+
+            background:#f8fafc;
+
+            border-radius:18px;
+
+            padding:20px;
+
+        }
+
+        .item{
+
+            display:flex;
+
+            justify-content:space-between;
+
+            align-items:center;
+
+            gap:10px;
+
+            margin-bottom:15px;
+
+            border-bottom:1px solid #e2e8f0;
+
+            padding-bottom:12px;
+
+        }
+
+        .item:last-child{
+
+            margin-bottom:0;
+
+            border:none;
+
+            padding-bottom:0;
+
+        }
+
+        .label{
+
+            color:#64748b;
+
+            font-weight:600;
+
+            font-size:15px;
+
+        }
+
+        .valor{
+
+            color:#0f172a;
+
+            font-weight:bold;
+
+            text-align:right;
+
+            font-size:15px;
+
+        }
+
+        .ativo{
+
+            color:#16a34a;
+
+        }
+
+        /* BOTAO */
+
+        button{
+
+            margin-top:25px;
+
+            width:100%;
+
+            padding:15px;
+
+            border:none;
+
+            border-radius:14px;
+
+            background:#2563eb;
+
+            color:white;
+
+            cursor:pointer;
+
+            font-size:16px;
+
+            font-weight:bold;
+
+            transition:.3s;
+
+        }
+
+        button:hover{
+
+            background:#1d4ed8;
+
+            transform:translateY(-2px);
+
+        }
+
+        /* TABLET */
+
+        @media (max-width:768px){
+
+            body{
+
+                padding:15px;
+
+            }
+
+            .container{
+
+                max-width:100%;
+
+            }
+
+            .topo{
+
+                padding:25px 20px;
+
+            }
+
+            .conteudo{
+
+                padding:22px;
+
+            }
+
+            #qrCode{
+
+                width:180px;
+
+            }
+
+            .item{
+
+                flex-direction:column;
+
+                align-items:flex-start;
+
+                gap:5px;
+
+            }
+
+            .valor{
+
+                text-align:left;
+
+            }
+
+        }
+
+        /* CELULAR */
+
+        @media (max-width:480px){
+
+            .topo h1{
+
+                font-size:24px;
+
+            }
+
+            .topo p{
+
+                font-size:14px;
+
+            }
+
+            #qrCode{
+
+                width:150px;
+
+            }
+
+            .info{
+
+                padding:15px;
+
+            }
+
+            .label{
+
+                font-size:14px;
+
+            }
+
+            .valor{
+
+                font-size:14px;
+
+            }
+
+            button{
+
+                font-size:15px;
+
+                padding:13px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="topo">
+
+            <h1>🎓 Web Catraca</h1>
+
+            <p>Carteirinha Digital</p>
+
+        </div>
+
+        <div class="conteudo">
+
+            <div class="qr">
+
+                <img
+                    id="qrCode"
+                    src=""
+                    alt="QR Code">
+
+            </div>
+
+            <div class="info">
+
+                <div class="item">
+
+                    <span class="label">
+                        Nome
+                    </span>
+
+                    <span
+                        class="valor"
+                        id="nome">
+                    </span>
+
+                </div>
+
+                <div class="item">
+
+                    <span class="label">
+                        Matrícula
+                    </span>
+
+                    <span
+                        class="valor"
+                        id="matricula">
+                    </span>
+
+                </div>
+
+                <div class="item">
+
+                    <span class="label">
+                        Curso
+                    </span>
+
+                    <span
+                        class="valor"
+                        id="curso">
+                    </span>
+
+                </div>
+
+                <div class="item">
+
+                    <span class="label">
+                        Status
+                    </span>
+
+                    <span class="valor ativo">
+
+                        Ativo ✓
+
+                    </span>
+
+                </div>
+
+            </div>
+
+            <button onclick="history.back()">
+
+                Voltar ao Painel
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        async function carregarCarteirinha(){
+
+            const token = localStorage.getItem("token");
+
+            if(!token){
+
+                window.location.href = "login.html";
+
+                return;
+
+            }
+
+            try{
+
+                const response = await fetch(
+                    "http://localhost:3000/aluno/qrcode",
+                    {
+
+                        method:"GET",
+
+                        headers:{
+
+                            Authorization:`Bearer ${token}`
+
+                        }
+
+                    }
+                );
+
+                const data = await response.json();
+
+                console.log(data);
+
+                if(!response.ok){
+
+                    alert(data.mensagem);
+
+                    return;
+
+                }
+
+                document.getElementById("nome").textContent =
+                    data.nome;
+
+                document.getElementById("matricula").textContent =
+                    data.matricula;
+
+                document.getElementById("curso").textContent =
+                    data.curso;
+
+                document.getElementById("qrCode").src =
+                    data.qrCode;
+
+            }
+
+            catch(err){
+
+                console.log(err);
+
+                alert("Erro ao carregar carteirinha.");
+
+            }
+
+        }
+
+        carregarCarteirinha();
+
+    </script>
+
+</body>
+
+</html>

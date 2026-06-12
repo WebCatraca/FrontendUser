@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Catraca - Portal do Aluno</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+
+            min-height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            background: #f4f7fb;
+
+        }
+
+        .container {
+
+            width: 1000px;
+
+            max-width: 95%;
+
+            display: flex;
+
+            overflow: hidden;
+
+            border-radius: 20px;
+
+            background: white;
+
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
+
+        }
+
+        /* ======================== */
+        /* LADO ESQUERDO */
+        /* ======================== */
+
+        .left {
+
+            width: 45%;
+
+            background: linear-gradient(135deg, #0f172a, #2563eb);
+
+            color: white;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 50px;
+
+        }
+
+        .left h1 {
+
+            font-size: 42px;
+
+            margin-bottom: 20px;
+
+        }
+
+        .left p {
+
+            text-align: center;
+
+            line-height: 1.7;
+
+            opacity: .95;
+
+        }
+
+        .left .icone {
+
+            font-size: 90px;
+
+            margin-top: 40px;
+
+        }
+
+        /* ======================== */
+        /* LADO DIREITO */
+        /* ======================== */
+
+        .right {
+
+            flex: 1;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 50px;
+
+        }
+
+        form {
+
+            width: 100%;
+
+            max-width: 380px;
+
+        }
+
+        form h2 {
+
+            margin-bottom: 30px;
+
+            color: #0f172a;
+
+            text-align: center;
+
+        }
+
+        .inputBox {
+
+            display: flex;
+
+            align-items: center;
+
+            background: #f8fafc;
+
+            border: 1px solid #dbe4ee;
+
+            border-radius: 10px;
+
+            padding: 0 15px;
+
+            margin-bottom: 20px;
+
+        }
+
+        .inputBox span {
+
+            font-size: 18px;
+
+        }
+
+        .inputBox input {
+
+            flex: 1;
+
+            border: none;
+
+            outline: none;
+
+            background: none;
+
+            padding: 15px;
+
+            font-size: 15px;
+
+        }
+
+        button {
+
+            width: 100%;
+
+            padding: 15px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background: #2563eb;
+
+            color: white;
+
+            font-size: 16px;
+
+            cursor: pointer;
+
+            transition: .3s;
+
+        }
+
+        button:hover {
+
+            background: #1d4ed8;
+
+        }
+
+        #response {
+
+            margin-top: 18px;
+
+            text-align: center;
+
+            font-weight: bold;
+
+        }
+
+        .footer {
+
+            margin-top: 30px;
+
+            text-align: center;
+
+            color: #64748b;
+
+            font-size: 14px;
+
+        }
+
+        /* ======================== */
+        /* RESPONSIVO */
+        /* ======================== */
+
+        @media(max-width:850px) {
+
+            .container {
+
+                flex-direction: column;
+
+            }
+
+            .left {
+
+                width: 100%;
+
+                padding: 40px;
+
+            }
+
+            .right {
+
+                padding: 30px;
+
+            }
+
+            @media (max-width: 768px) {
+
+                .container {
+
+                    flex-direction: column;
+
+                }
+
+                .left {
+
+                    width: 100%;
+
+                    padding: 35px 25px;
+
+                }
+
+                .left h1 {
+
+                    font-size: 32px;
+
+                }
+
+                .left .icone {
+
+                    font-size: 65px;
+
+                }
+
+                .right {
+
+                    padding: 30px 20px;
+
+                }
+
+            }
+
+            @media (max-width:480px) {
+
+                body {
+
+                    padding: 10px;
+
+                }
+
+                .container {
+
+                    max-width: 100%;
+
+                    border-radius: 15px;
+
+                }
+
+                .left {
+
+                    padding: 25px 15px;
+
+                }
+
+                .left h1 {
+
+                    font-size: 28px;
+
+                }
+
+                .left p {
+
+                    font-size: 14px;
+
+                }
+
+                form {
+
+                    max-width: 100%;
+
+                }
+
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="left">
+
+            <h1>Web Catraca</h1>
+
+            <p>
+
+                Acesse sua carteirinha digital e utilize o QR Code para entrar e sair da instituição com rapidez e
+                segurança.
+
+            </p>
+
+            <div class="icone">
+
+                🎓
+
+            </div>
+
+        </div>
+
+        <div class="right">
+
+            <form id="loginForm">
+
+                <h2>Portal do Aluno</h2>
+
+                <div class="inputBox">
+
+                    <span>📧</span>
+
+                    <input type="email" id="email" placeholder="Digite seu email" required>
+
+                </div>
+
+                <div class="inputBox">
+
+                    <span>🔒</span>
+
+                    <input type="password" id="password" placeholder="Digite sua senha" required>
+
+                </div>
+
+                <button type="submit">
+
+                    Entrar
+
+                </button>
+
+                <p id="response"></p>
+
+                <div class="footer">
+
+                    Sistema Inteligente de Controle de Acesso
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script>
+        const form = document.getElementById("loginForm");
+        const responseText = document.getElementById("response");
+
+        form.addEventListener("submit", async (e) => {
+
+            e.preventDefault();
+
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+
+            try {
+
+                const response = await fetch("http://localhost:3000/aluno/login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        email,
+                        password
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+
+                    localStorage.setItem("token", data.token);
+
+                    responseText.textContent = data.mensagem;
+                    responseText.style.color = "#22c55e";
+
+                    setTimeout(() => {
+                        window.location.href = "painel.html";
+                    }, 1500);
+
+                } else {
+
+                    responseText.textContent = data.mensagem;
+                    responseText.style.color = "#ef4444";
+
+                }
+
+            } catch (err) {
+
+                console.error(err);
+
+                responseText.textContent = "Erro ao conectar com o servidor.";
+                responseText.style.color = "#ef4444";
+
+            }
+
+        });
+    </script>
+
+</body>
+
+</html>
